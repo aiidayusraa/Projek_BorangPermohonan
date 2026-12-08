@@ -71,3 +71,18 @@ setcookie("rekod_permohonan", json_encode($data_borang), time() + 120, "/");
 
 // 3. Simpan ke MySQL (Hanya 1 rekod: INSERT kali pertama, UPDATE jika sudah wujud)
 $semak = mysqli_query($conn, "SELECT id FROM permohonan LIMIT 1");
+
+if ($semak && $row = mysqli_fetch_assoc($semak)) {
+    $id = $row['id'];
+    $stmt = mysqli_prepare($conn, "UPDATE permohonan SET nama=?, kelas=?, no_matrik=?, subjek=?, alasan=? WHERE id=?");
+    mysqli_stmt_bind_param($stmt, "sssssi", $nama, $kelas, $no_matrik, $subjek, $alasan, $id);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+} else {
+    $stmt = mysqli_prepare($conn, "INSERT INTO permohonan (nama, kelas, no_matrik, subjek, alasan) VALUES (?, ?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "sssss", $nama, $kelas, $no_matrik, $subjek, $alasan);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+
+mysqli_close($conn);
