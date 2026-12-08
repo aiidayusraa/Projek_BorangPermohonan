@@ -40,3 +40,25 @@ if ($subjek === "") {
 if ($alasan === "") {
     $errors['alasan'] = "Sila nyatakan alasan permohonan.";
 }
+
+if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = [
+        'nama'      => $nama,
+        'kelas'     => $kelas,
+        'no_matrik' => $no_matrik,
+        'subjek'    => $subjek,
+        'alasan'    => $alasan
+    ];
+    mysqli_close($conn);
+    header("Location: index.php");
+    exit();
+}
+
+$data_borang = [
+    'nama'      => $nama,
+    'kelas'     => $kelas,
+    'no_matrik' => $no_matrik,
+    'subjek'    => $subjek,
+    'alasan'    => $alasan
+];
