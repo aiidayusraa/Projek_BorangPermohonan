@@ -37,3 +37,14 @@ mysqli_close($conn);
     <link href="bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light py-4">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 bg-white p-4 border rounded shadow-sm">
+
+            <!-- Kanan Atas: Hanya 3 Butang (Session, Cookies & MySQL) -->
+            <div class="text-end mb-3">
+                <a href="index.php?view=session" class="btn btn-outline-primary btn-sm">Session</a>
+                <a href="index.php?view=cookies" class="btn btn-outline-primary btn-sm">Cookies</a>
+                <a href="index.php?view=mysql" class="btn btn-outline-primary btn-sm">MySQL</a>
+            </div>
