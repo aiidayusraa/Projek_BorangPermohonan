@@ -21,10 +21,10 @@ if (empty($data)) {
             $data = $row;
         }
     } else {
-        // Lalai (default) atau bila klik butang Session
         $data = $_SESSION['rekod_permohonan'] ?? [];
     }
 }
 
 mysqli_close($conn);
-?>
+
+require 'borang.view.php';
