@@ -62,3 +62,12 @@ $data_borang = [
     'subjek'    => $subjek,
     'alasan'    => $alasan
 ];
+
+// 1. Simpan ke Session
+$_SESSION['rekod_permohonan'] = $data_borang;
+
+// 2. Simpan ke Cookies (tamat tempoh dalam 2 minit / 120 saat untuk ujian)
+setcookie("rekod_permohonan", json_encode($data_borang), time() + 120, "/");
+
+// 3. Simpan ke MySQL (Hanya 1 rekod: INSERT kali pertama, UPDATE jika sudah wujud)
+$semak = mysqli_query($conn, "SELECT id FROM permohonan LIMIT 1");
