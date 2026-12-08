@@ -86,3 +86,6 @@ if ($semak && $row = mysqli_fetch_assoc($semak)) {
 }
 
 mysqli_close($conn);
+
+header("Location: index.php");
+exit();
